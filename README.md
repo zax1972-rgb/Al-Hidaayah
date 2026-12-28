@@ -1,0 +1,12 @@
+# Hanafi Fiqh Compendium
+
+Hanafi law from one book, *al-Hidayah* by Burhan al-Din al-Marghinani (d. 593 AH), in Arabic and English. The views of Abu Hanifah, Abu Yusuf, Muhammad and Zufar stand side by side, and each issue links to its passage in the book and to the scanned page of the Maktabat al-Bushra edition.
+
+The short summaries were written by an AI, Claude, from the linked passages. They are not the author's words and no scholar has checked them. They are study notes, not fatwas.
+
+- `data.json`: the chapters, issues, views, daleel and references
+- `rulings/`: the rulings of the matn, chapter by chapter
+- `book/`: the full Arabic text, page by page
+- `index.html`, `style.css`, `app.js`, `fonts/`: the website
+
+Text: al-Maktabah al-Shamilah through the [OpenITI corpus](https://github.com/OpenITI), CC BY-NC-SA 4.0 (non-commercial). Scans: [Internet Archive](https://archive.org/details/AlHidayahVol5).
