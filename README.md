@@ -16,3 +16,6 @@ Press and hold any Arabic word to read it in Edward Lane's Arabic-English Lexico
 
 ## Offline use
 "Install to use offline" on the home screen saves every file on the device (`inst.js`, `sw.js`). `files.json` lists the files and must be rebuilt after any change.
+
+## Tests
+Each chapter has a self test (`test.js`, wrong choices in `quiz.json`). The record of issues to revise is kept in the student's browser only.
