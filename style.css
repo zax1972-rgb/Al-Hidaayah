@@ -226,6 +226,10 @@ mark{background:var(--hl);color:inherit;border-radius:3px}
 .mas>h3 .tag{font:600 .78rem/1 var(--ui)}
 #reader{--f:var(--deep2);--t:#fff;--c:var(--rub)}
 #reader header button{color:#fff}
+/* Install button */
+#inst .cta{border:2px solid var(--gold);background:none;color:var(--gold);cursor:pointer}
+#inst p{margin:12px auto 0;max-width:44ch;font-size:.98rem}
+.ipb{height:10px;max-width:320px;margin:20px auto 0;border-radius:9px;background:#ffffff2e;overflow:hidden}.ipb i{display:block;height:100%;background:var(--gold)}
 /* Lane's Lexicon */
 @media (pointer:coarse){[lang=ar]{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea,#lex [lang=ar]{-webkit-user-select:text;user-select:text}}
 #lexback{position:fixed;inset:0;z-index:30;background:#04140f66}

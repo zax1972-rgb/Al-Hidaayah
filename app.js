@@ -75,8 +75,9 @@ function home(){
  drawNav('');const n=Object.keys(M).length,d=Object.values(M).filter(m=>m.ops[0][0]!=='*').length;
  main.innerHTML=TIP()+`<div class="hero"><h1><span lang="ar">موسوعة الفقه الحنفي</span>${ar()?'':"<span>Abu Hanifah and his students side by side, from al-Marghinani's al-Hidayah</span>"}</h1>
  <div class="arches">${Object.entries(IM).map(([k,v])=>`<button class="arch ${k}" data-s="${k}" aria-pressed="${st.on.includes(k)}"><i></i><span>${ar()?'':`<strong>${v[0]}</strong>`}${st.lang==='en'?'':`<strong lang="ar">${v[1]}</strong>`}<small${ar()?' lang="ar"':''}>${(ar()?v[3]:v[2]).replace(', ',',<br>')}</small></span></button>`).join('')}</div>
- <p>${one(`${n} issues explained, ${d} of them where the imams differ, and ${D.nr.toLocaleString('en')} rulings of the matn. Tap an arch to show or hide that imam.`,`${n} مسألة مشروحة، منها ${d} مسألة اختلف فيها الأئمة، و${D.nr} مسألة من المتن. اضغط على المحراب لإظهار قول الإمام أو إخفائه.`)}</p><a class="cta" href="#contents">${svg(LS)}${lab('conts')}</a> <a class="cta" href="#book">${svg(BK)}${lab('book')}</a></div>`+
+ <p>${one(`${n} issues explained, ${d} of them where the imams differ, and ${D.nr.toLocaleString('en')} rulings of the matn. Tap an arch to show or hide that imam.`,`${n} مسألة مشروحة، منها ${d} مسألة اختلف فيها الأئمة، و${D.nr} مسألة من المتن. اضغط على المحراب لإظهار قول الإمام أو إخفائه.`)}</p><a class="cta" href="#contents">${svg(LS)}${lab('conts')}</a> <a class="cta" href="#book">${svg(BK)}${lab('book')}</a><div id="inst" hidden></div></div>`+
  PART.map(p=>`<h2>${tw(p[0],p[1])}</h2><div class="home">${p[2].split(' ').map(i=>CH.find(c=>c.id===i)).map(c=>`<a href="#c-${c.id}"><span class="med">${icon(c.id)}</span><span class="nm">${tw(c.en,c.ar)}</span></a>`).join('')}</div>`).join('');
+ if(window.drawInst)drawInst();
 }
 let cOpen=null,only=false;
 function contents(){

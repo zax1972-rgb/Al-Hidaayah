@@ -13,3 +13,6 @@ Text: al-Maktabah al-Shamilah through the [OpenITI corpus](https://github.com/Op
 
 ## Lane's Lexicon
 Press and hold any Arabic word to read it in Edward Lane's Arabic-English Lexicon (`lex.js`, data in `lex/`). Roots were matched by a program, so some words may open the wrong entry.
+
+## Offline use
+"Install to use offline" on the home screen saves every file on the device (`inst.js`, `sw.js`). `files.json` lists the files and must be rebuilt after any change.
