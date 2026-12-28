@@ -27,8 +27,10 @@ const txt=s=>esc(s).replace(/&lt;(\/?)(i|b)&gt;/g,'<$1$2>').replace(/[\u0621-\u0
 function gist(s){
  s=s.replace(/\([^()]*\)/g,' ').replace(/\[|\]/g,'');const a=s.indexOf('<i>');if(a<0)return '';
  let t=s.slice(a,a+520).replace(/[\u0600-\u06ff\u2193]+/g,' ').replace(/<[^>]*>/g,'').replace(/\s+/g,' ').replace(/ ([,;:.])/g,'$1').replace(/([,;:])[,;:\s]*(?=[,;:])/g,'');
- const z=t.search(/[;:.]( |$)/);t=(z>8?t.slice(0,z):t.slice(0,150)).replace(/[,;: ]+$/,'').trim();return t.length>3?t.slice(0,190):'';
+ const z=t.search(/[;:.]( |$)/);t=(z>2?t.slice(0,z):t.length>150?t.slice(0,150).replace(/\s\S*$/,''):t).replace(/[,;: ]+$/,'').trim();return t.length>3?(t.length>190?t.slice(0,190).replace(/\s\S*$/,'')+'…':t):'';
 }
+// entries that open with an example or a side sense: a plain meaning written for this site, and labelled so
+const OWN={'قتل#0':'He killed him, or it','ردد#8':'Returning, sending back; rejecting','ملك#6':'Ownership; what one owns','في#8':'In, at, on; about','من#4':'From, of; than','ءي#3':'O (calling someone); that is','ست#3':'Six','ءول#14':'First'};
 const LIM=900,cut=s=>{if(s.length<=LIM*1.3)return -1;let a=s.indexOf('. ',LIM);if(a<0||a>LIM*1.6)a=s.indexOf(' ',LIM);const o=s.lastIndexOf('<i>',a),c=s.lastIndexOf('</i>',a);if(o>c)a=s.indexOf('</i>',a)+3;return a+1};
 const body=(s)=>{const a=cut(s);return a<1?txt(s):`${txt(s.slice(0,a))}<span class="more" hidden>${txt(s.slice(a))}</span> <button class="lmore" data-more>Read the whole entry</button>`};
 const head=e=>{const m=e[1].match(/^[\u0621-\u0655\u0670\u0671 ]+/);return (m&&m[0].trim())||e[0]};
@@ -44,9 +46,9 @@ async function look(w,pick=0){
  else{
   const [ri,ei,ap]=v[pick],root=I.roots[ri];let E;
   try{E=(await load(I.file[ri]))[root]}catch(e){if(last===me)shell(w,'<p class="ln">This entry could not be loaded. Check your internet connection and try again.</p>');return}
-  const e=E[ei],g=gist(e[1]);
+  const e=E[ei],own=OWN[root+'#'+ei],g=own||(/\[Hence,\]|\b(say|means)\b/.test(e[1].split('<i>')[0].slice(0,400))?'':gist(e[1]));
   const alt=v.map((x,i)=>i===pick?'':`<button data-alt="${i}"><span lang="ar">${[...I.roots[x[0]]].join(' ')}</span></button>`).join('');
-  h=`<p class="lr">Root <b lang="ar">${[...root].join(' ')}</b>${alt?` <span class="la2">or perhaps ${alt}</span>`:''}</p>${g?`<p class="lg">${esc(g)}</p>`:''}`+
+  h=`<p class="lr">Root <b lang="ar">${[...root].join(' ')}</b>${alt?` <span class="la2">or perhaps ${alt}</span>`:''}</p>${g?`<p class="lg">${esc(g)}${own?' <small>(short note, not from Lane)</small>':''}</p>`:''}`+
    `<article class="le"><h4 lang="ar">${esc(head(e))}</h4>${ap?'<p class="ln">Lane has no separate heading for this form, so this is the entry for the verb it comes from.</p>':''}<p>${body(e[1])}</p></article>`+
    (E.length>1?`<h5>Other words from this root</h5>${E.map((o,i)=>i===ei?'':`<details class="lo" data-i="${i}"><summary><span lang="ar">${esc(head(o).slice(0,46))}</span><small>${esc(gist(o[1]).slice(0,70))}</small></summary><p></p></details>`).join('')}`:'');
   box._E=E;
