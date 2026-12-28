@@ -10,3 +10,6 @@ The short summaries were written by an AI, Claude, from the linked passages. The
 - `index.html`, `style.css`, `app.js`, `fonts/`: the website
 
 Text: al-Maktabah al-Shamilah through the [OpenITI corpus](https://github.com/OpenITI), CC BY-NC-SA 4.0 (non-commercial). Scans: [Internet Archive](https://archive.org/details/AlHidayahVol5).
+
+## Lane's Lexicon
+Press and hold any Arabic word to read it in Edward Lane's Arabic-English Lexicon (`lex.js`, data in `lex/`). Roots were matched by a program, so some words may open the wrong entry.
