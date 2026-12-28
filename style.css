@@ -243,6 +243,7 @@ button.cta{border:0;cursor:pointer}.cta:disabled{opacity:.45;cursor:default}.bar
 .rows{display:grid;gap:8px;margin-bottom:6px}.rw{display:flex;align-items:center;gap:12px}.who{border-radius:9px;padding:6px 12px;font-weight:600;line-height:1.35;color:#fff}.who.A{background:#457b67}.who.Y{background:#4b70a2}.who.M{background:#a5544d}.who.Z{background:#ecda8f;color:#2a2508}.rw .who{width:128px}.nums{display:flex;gap:8px}.nums button{width:52px;height:48px;border:2px solid var(--rule);border-radius:12px;background:var(--bg);color:inherit;font-weight:600;font-size:1.1rem;cursor:pointer}.rw em{font-style:normal;font-weight:700;font-size:1.3rem}.rw em.yes{color:#3f8a6b}.rw em.no,.vd.no strong{color:var(--M)}
 .vd{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;margin:14px 0 12px}.vd strong{font-size:1.25rem}.vd.yes strong{color:var(--rub)}.vd span{color:var(--soft)}.vd .cta{margin:0;margin-inline-start:auto}.vd .cta span{color:inherit}
 @media (max-width:640px){.recs{grid-template-columns:1fr}.tb{padding:12px 14px 4px}.rw .who{width:112px;padding:6px 9px;font-size:.95rem}.vd .cta{width:100%;justify-content:center}}
+#visits{text-align:center;margin:34px 0 6px;font-weight:600;color:var(--soft)}
 /* Install button */
 #inst .cta{border:2px solid var(--gold);background:none;color:var(--gold);cursor:pointer}
 #inst p{margin:12px auto 0;max-width:44ch;font-size:.98rem}
